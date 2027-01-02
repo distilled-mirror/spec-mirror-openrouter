@@ -26204,6 +26204,7 @@
                   "extractions",
                   "video",
                   "3d",
+                  "music",
                   "tts",
                   "stt",
                   "image",
@@ -26564,7 +26565,7 @@
                 ]
               },
               "upstream_inference_request_cost": {
-                "description": "Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). Never discounted. Not a breakdown of upstream_inference_cost",
+                "description": "Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). After any discount. Not a breakdown of upstream_inference_cost",
                 "example": 0.0005,
                 "format": "double",
                 "type": [
@@ -48932,7 +48933,7 @@
             "type": "string"
           },
           "retrieved_at": {
-            "description": "The time the content was fetched, as an ISO 8601 timestamp.",
+            "description": "The time the content was fetched from the page, as an ISO 8601 timestamp. Absent when the engine returns a page without saying when it fetched it. The `parallel` engine reports only the start of the UTC day.",
             "example": "2026-11-12T05:27:43.000Z",
             "type": "string"
           },
@@ -90568,7 +90569,6 @@
                 "example": {
                   "data": [
                     {
-                      "allowed_ips": null,
                       "byok_usage": 17.38,
                       "byok_usage_daily": 17.38,
                       "byok_usage_monthly": 17.38,
@@ -90598,7 +90598,6 @@
                   "example": {
                     "data": [
                       {
-                        "allowed_ips": null,
                         "byok_usage": 17.38,
                         "byok_usage_daily": 17.38,
                         "byok_usage_monthly": 17.38,
@@ -90630,7 +90629,6 @@
                       "description": "List of API keys",
                       "items": {
                         "example": {
-                          "allowed_ips": null,
                           "byok_usage": 17.38,
                           "byok_usage_daily": 17.38,
                           "byok_usage_monthly": 17.38,
@@ -90656,39 +90654,6 @@
                           "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"
                         },
                         "properties": {
-                          "allowed_ips": {
-                            "description": "IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists.",
-                            "example": [
-                              {
-                                "label": "Production",
-                                "value": "203.0.113.0/24"
-                              }
-                            ],
-                            "items": {
-                              "additionalProperties": false,
-                              "properties": {
-                                "label": {
-                                  "description": "A label for the address or range. The maximum length is 200 characters.",
-                                  "example": "Office",
-                                  "maxLength": 200,
-                                  "type": "string"
-                                },
-                                "value": {
-                                  "description": "An IPv4 or IPv6 address, or a CIDR range.",
-                                  "example": "203.0.113.0/24",
-                                  "type": "string"
-                                }
-                              },
-                              "required": [
-                                "value"
-                              ],
-                              "type": "object"
-                            },
-                            "type": [
-                              "array",
-                              "null"
-                            ]
-                          },
                           "byok_usage": {
                             "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.",
                             "example": 17.38,
@@ -90900,7 +90865,6 @@
                           "external_user",
                           "creator_user_id",
                           "workspace_id",
-                          "allowed_ips",
                           "tags"
                         ],
                         "type": "object"
@@ -91056,40 +91020,6 @@
                   "name": "My New API Key"
                 },
                 "properties": {
-                  "allowed_ips": {
-                    "description": "IP allowlist for this key. Send null or an empty array to create the key without an IP restriction of its own. Do not include protected health information (PHI) or other sensitive personal data in labels.",
-                    "example": [
-                      {
-                        "label": "Production",
-                        "value": "203.0.113.0/24"
-                      }
-                    ],
-                    "items": {
-                      "additionalProperties": false,
-                      "properties": {
-                        "label": {
-                          "description": "A label for the address or range. The maximum length is 200 characters.",
-                          "example": "Office",
-                          "maxLength": 200,
-                          "type": "string"
-                        },
-                        "value": {
-                          "description": "An IPv4 or IPv6 address, or a CIDR range.",
-                          "example": "203.0.113.0/24",
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "value"
-                      ],
-                      "type": "object"
-                    },
-                    "maxItems": 100,
-                    "type": [
-                      "array",
-                      "null"
-                    ]
-                  },
                   "creator_user_id": {
                     "description": "Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace.",
                     "example": "user_2dHFtVWx2n56w6HkM0000000000",
@@ -91217,7 +91147,6 @@
               "application/json": {
                 "example": {
                   "data": {
-                    "allowed_ips": null,
                     "byok_usage": 0,
                     "byok_usage_daily": 0,
                     "byok_usage_monthly": 0,
@@ -91247,7 +91176,6 @@
                 "schema": {
                   "example": {
                     "data": {
-                      "allowed_ips": null,
                       "byok_usage": 0,
                       "byok_usage_daily": 0,
                       "byok_usage_monthly": 0,
@@ -91278,7 +91206,6 @@
                     "data": {
                       "description": "The created API key information",
                       "example": {
-                        "allowed_ips": null,
                         "byok_usage": 17.38,
                         "byok_usage_daily": 17.38,
                         "byok_usage_monthly": 17.38,
@@ -91304,39 +91231,6 @@
                         "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"
                       },
                       "properties": {
-                        "allowed_ips": {
-                          "description": "IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists.",
-                          "example": [
-                            {
-                              "label": "Production",
-                              "value": "203.0.113.0/24"
-                            }
-                          ],
-                          "items": {
-                            "additionalProperties": false,
-                            "properties": {
-                              "label": {
-                                "description": "A label for the address or range. The maximum length is 200 characters.",
-                                "example": "Office",
-                                "maxLength": 200,
-                                "type": "string"
-                              },
-                              "value": {
-                                "description": "An IPv4 or IPv6 address, or a CIDR range.",
-                                "example": "203.0.113.0/24",
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "value"
-                            ],
-                            "type": "object"
-                          },
-                          "type": [
-                            "array",
-                            "null"
-                          ]
-                        },
                         "byok_usage": {
                           "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.",
                           "example": 17.38,
@@ -91548,7 +91442,6 @@
                         "external_user",
                         "creator_user_id",
                         "workspace_id",
-                        "allowed_ips",
                         "tags"
                       ],
                       "type": "object"
@@ -91833,7 +91726,6 @@
               "application/json": {
                 "example": {
                   "data": {
-                    "allowed_ips": null,
                     "byok_usage": 17.38,
                     "byok_usage_daily": 17.38,
                     "byok_usage_monthly": 17.38,
@@ -91861,7 +91753,6 @@
                 "schema": {
                   "example": {
                     "data": {
-                      "allowed_ips": null,
                       "byok_usage": 17.38,
                       "byok_usage_daily": 17.38,
                       "byok_usage_monthly": 17.38,
@@ -91891,7 +91782,6 @@
                     "data": {
                       "description": "The API key information",
                       "example": {
-                        "allowed_ips": null,
                         "byok_usage": 17.38,
                         "byok_usage_daily": 17.38,
                         "byok_usage_monthly": 17.38,
@@ -91917,39 +91807,6 @@
                         "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"
                       },
                       "properties": {
-                        "allowed_ips": {
-                          "description": "IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists.",
-                          "example": [
-                            {
-                              "label": "Production",
-                              "value": "203.0.113.0/24"
-                            }
-                          ],
-                          "items": {
-                            "additionalProperties": false,
-                            "properties": {
-                              "label": {
-                                "description": "A label for the address or range. The maximum length is 200 characters.",
-                                "example": "Office",
-                                "maxLength": 200,
-                                "type": "string"
-                              },
-                              "value": {
-                                "description": "An IPv4 or IPv6 address, or a CIDR range.",
-                                "example": "203.0.113.0/24",
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "value"
-                            ],
-                            "type": "object"
-                          },
-                          "type": [
-                            "array",
-                            "null"
-                          ]
-                        },
                         "byok_usage": {
                           "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.",
                           "example": 17.38,
@@ -92161,7 +92018,6 @@
                         "external_user",
                         "creator_user_id",
                         "workspace_id",
-                        "allowed_ips",
                         "tags"
                       ],
                       "type": "object"
@@ -92298,40 +92154,6 @@
                   "name": "Updated API Key Name"
                 },
                 "properties": {
-                  "allowed_ips": {
-                    "description": "Replace the IP allowlist for this key. Send null or an empty array to clear it. Do not include protected health information (PHI) or other sensitive personal data in labels.",
-                    "example": [
-                      {
-                        "label": "Production",
-                        "value": "203.0.113.0/24"
-                      }
-                    ],
-                    "items": {
-                      "additionalProperties": false,
-                      "properties": {
-                        "label": {
-                          "description": "A label for the address or range. The maximum length is 200 characters.",
-                          "example": "Office",
-                          "maxLength": 200,
-                          "type": "string"
-                        },
-                        "value": {
-                          "description": "An IPv4 or IPv6 address, or a CIDR range.",
-                          "example": "203.0.113.0/24",
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "value"
-                      ],
-                      "type": "object"
-                    },
-                    "maxItems": 100,
-                    "type": [
-                      "array",
-                      "null"
-                    ]
-                  },
                   "disabled": {
                     "description": "Whether to disable the API key",
                     "example": false,
@@ -92427,7 +92249,6 @@
               "application/json": {
                 "example": {
                   "data": {
-                    "allowed_ips": null,
                     "byok_usage": 17.38,
                     "byok_usage_daily": 17.38,
                     "byok_usage_monthly": 17.38,
@@ -92455,7 +92276,6 @@
                 "schema": {
                   "example": {
                     "data": {
-                      "allowed_ips": null,
                       "byok_usage": 17.38,
                       "byok_usage_daily": 17.38,
                       "byok_usage_monthly": 17.38,
@@ -92485,7 +92305,6 @@
                     "data": {
                       "description": "The updated API key information",
                       "example": {
-                        "allowed_ips": null,
                         "byok_usage": 17.38,
                         "byok_usage_daily": 17.38,
                         "byok_usage_monthly": 17.38,
@@ -92511,39 +92330,6 @@
                         "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"
                       },
                       "properties": {
-                        "allowed_ips": {
-                          "description": "IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists.",
-                          "example": [
-                            {
-                              "label": "Production",
-                              "value": "203.0.113.0/24"
-                            }
-                          ],
-                          "items": {
-                            "additionalProperties": false,
-                            "properties": {
-                              "label": {
-                                "description": "A label for the address or range. The maximum length is 200 characters.",
-                                "example": "Office",
-                                "maxLength": 200,
-                                "type": "string"
-                              },
-                              "value": {
-                                "description": "An IPv4 or IPv6 address, or a CIDR range.",
-                                "example": "203.0.113.0/24",
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "value"
-                            ],
-                            "type": "object"
-                          },
-                          "type": [
-                            "array",
-                            "null"
-                          ]
-                        },
                         "byok_usage": {
                           "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.",
                           "example": 17.38,
@@ -92755,7 +92541,6 @@
                         "external_user",
                         "creator_user_id",
                         "workspace_id",
-                        "allowed_ips",
                         "tags"
                       ],
                       "type": "object"
